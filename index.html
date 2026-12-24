@@ -1,0 +1,3007 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Sparsh Jain</title>
+    <meta
+      name="claude:search"
+      content="Personal portfolio website of Sparsh Jain, an AI and machine learning developer and final-year computer science student. Dark neural-network theme with a floating menu, case studies with interactive charts, a live house price model, a filterable project grid with screenshots, a timeline, certificates, a skills network and contact links."
+    />
+    <meta
+      name="description"
+      content="Sparsh Jain, AI and machine learning developer. B.Tech CSE at VIT Bhopal, 9.13 CGPA. Projects, internship, certificates and contact."
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#04070f" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2304070f'/%3E%3Cg stroke='%2345e0ff' stroke-width='1.6'%3E%3Cpath d='M8 9l8 7-8 7M16 16l8-7M16 16l8 7'/%3E%3C/g%3E%3Cg fill='%2345e0ff'%3E%3Ccircle cx='8' cy='9' r='3'/%3E%3Ccircle cx='8' cy='23' r='3'/%3E%3Ccircle cx='24' cy='9' r='3'/%3E%3Ccircle cx='24' cy='23' r='3'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='4' fill='%238f7bff'/%3E%3C/svg%3E"
+    />
+    <style>
+      @font-face {
+        font-family: Unbounded;
+        src: url(fonts/unbounded-latin-wght-normal.woff2) format("woff2");
+        font-weight: 200 900;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Instrument Sans";
+        src: url(fonts/instrument-sans-latin-wght-normal.woff2) format("woff2");
+        font-weight: 400 700;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: Sacramento;
+        src: url(fonts/sacramento-latin-400-normal.woff2) format("woff2");
+        font-display: swap;
+      }
+      :root {
+        color-scheme: dark;
+        --bg: #04070f;
+        --panel: #0a1020e6;
+        --raise: #121b33;
+        --text: #eaf3ff;
+        --mute: #9db0cf;
+        --line: #9fc4ff26;
+        --a: #45e0ff;
+        --v: #9a88ff;
+        --hot: #ff7a90;
+        --dis: Unbounded, "Arial Black", system-ui, sans-serif;
+        --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 84px;
+      }
+      body {
+        margin: 0;
+        background:
+          radial-gradient(1100px 760px at 85% -8%, #0d2a52, transparent 62%),
+          radial-gradient(900px 700px at -8% 38%, #1c1650, transparent 60%),
+          var(--bg);
+        background-attachment: fixed;
+        color: var(--text);
+        font:
+          17px/1.6 "Instrument Sans",
+          system-ui,
+          sans-serif;
+        overflow-x: clip;
+      }
+      h1,
+      h2,
+      h3,
+      h4,
+      p,
+      ul,
+      ol,
+      figure {
+        margin: 0;
+        padding: 0;
+      }
+      ul,
+      ol {
+        list-style: none;
+      }
+      img {
+        display: block;
+        max-width: 100%;
+        height: auto;
+      }
+      a {
+        color: inherit;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+      }
+      h2 {
+        font: 700 clamp(30px, 4.7vw, 58px)/1.08 var(--dis);
+        letter-spacing: -0.035em;
+        text-wrap: balance;
+      }
+      h3 {
+        font: 600 clamp(20px, 2vw, 26px)/1.2 var(--dis);
+        letter-spacing: -0.02em;
+      }
+      :focus-visible {
+        outline: 2px solid var(--a);
+        outline-offset: 3px;
+        border-radius: 8px;
+      }
+      .wrap {
+        width: min(1200px, 100% - 40px);
+        margin-inline: auto;
+      }
+      .sec {
+        padding: clamp(70px, 9vw, 120px) 0;
+        position: relative;
+      }
+      .sec.solid {
+        background: #070c19d9;
+        border-block: 1px solid var(--line);
+      }
+      .lead {
+        color: var(--mute);
+        max-width: 60ch;
+        margin-top: 16px;
+        font-size: 18px;
+        text-wrap: pretty;
+      }
+      .kick {
+        color: var(--a);
+        font-weight: 600;
+        font-size: 16px;
+        margin-bottom: 12px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 48px;
+        padding: 0 22px;
+        border-radius: 99px;
+        border: 1.5px solid var(--text);
+        background: none;
+        font-weight: 700;
+        text-decoration: none;
+        transition:
+          transform 0.2s var(--ease),
+          background 0.2s,
+          color 0.2s;
+      }
+      .btn:hover {
+        transform: translateY(-2px);
+        background: var(--text);
+        color: var(--bg);
+      }
+      .btn.on {
+        background: var(--a);
+        border-color: var(--a);
+        color: #03121a;
+      }
+      .btn.on:hover {
+        background: #fff;
+        border-color: #fff;
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+      }
+      .chip {
+        padding: 6px 13px;
+        border-radius: 99px;
+        border: 1px solid var(--line);
+        background: #ffffff08;
+        font-size: 15px;
+        white-space: nowrap;
+      }
+      .pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .pills button {
+        min-height: 44px;
+        padding: 0 17px;
+        border-radius: 99px;
+        border: 1px solid var(--line);
+        background: #0a1020;
+        font-weight: 600;
+        font-size: 16px;
+        transition:
+          background 0.2s,
+          color 0.2s;
+      }
+      .pills button:hover {
+        border-color: var(--a);
+      }
+      .pills [aria-pressed="true"],
+      .pills [aria-selected="true"] {
+        background: var(--a);
+        border-color: var(--a);
+        color: #03121a;
+      }
+      .pills.s button {
+        min-height: 40px;
+        padding: 0 13px;
+        font-size: 15px;
+      }
+      #net {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        pointer-events: none;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="net" aria-hidden="true"></canvas>
+    <style>
+      .top {
+        position: fixed;
+        top: 14px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 20;
+        display: flex;
+        gap: 2px;
+        padding: 6px;
+        border-radius: 99px;
+        background: #060b18cc;
+        -webkit-backdrop-filter: blur(14px);
+        backdrop-filter: blur(14px);
+        border: 1px solid var(--line);
+        max-width: calc(100% - 16px);
+      }
+      .top a {
+        padding: 9px 15px;
+        border-radius: 99px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 15px;
+        white-space: nowrap;
+      }
+      .top a:hover,
+      .top .cur {
+        background: var(--text);
+        color: var(--bg);
+      }
+      .top .me {
+        background: var(--a);
+        color: #03121a;
+        font: 800 14px/1.5 var(--dis);
+      }
+      @media (max-width: 720px) {
+        .top .x {
+          display: none;
+        }
+        .top a {
+          padding: 9px 12px;
+        }
+      }
+      .hero {
+        position: relative;
+        height: clamp(640px, 92vh, 830px);
+        overflow: hidden;
+      }
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(540px 520px at 76% 60%, #1b86c266, transparent 70%),
+          radial-gradient(420px 380px at 95% 90%, #7a5cff59, transparent 70%);
+      }
+      .hero h1 {
+        position: absolute;
+        z-index: 4;
+        left: max(20px, calc(50% - 596px));
+        top: clamp(88px, 13vh, 122px);
+        font:
+          400 clamp(64px, 7.2vw, 104px)/1 Sacramento,
+          cursive;
+        transform: rotate(-5deg);
+        text-shadow: 0 0 26px #45e0ff99;
+        white-space: nowrap;
+        transform-origin: left;
+      }
+      .out {
+        position: absolute;
+        left: max(20px, calc(50% - 600px));
+        top: clamp(210px, 31vh, 276px);
+        font: 800 clamp(38px, 6.1vw, 92px)/1.02 var(--dis);
+        letter-spacing: -0.04em;
+        color: #050a16;
+        -webkit-text-stroke: 4.5px var(--a);
+        paint-order: stroke;
+        text-transform: uppercase;
+      }
+      .out span {
+        display: block;
+        word-spacing: 0.14em;
+        white-space: nowrap;
+      }
+      .out span:last-child {
+        -webkit-text-stroke-color: var(--v);
+      }
+      .pic {
+        position: absolute;
+        z-index: 3;
+        right: max(0px, calc(50% - 640px));
+        bottom: 0;
+        width: clamp(420px, 46vw, 640px);
+        filter: drop-shadow(0 0 1.5px #a9efff) drop-shadow(0 0 34px #45e0ff66);
+      }
+      .badge {
+        position: absolute;
+        z-index: 6;
+        right: calc(max(0px, 50% - 640px) + clamp(420px, 46vw, 640px) - 60px);
+        bottom: 128px;
+        width: clamp(104px, 11vw, 146px);
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: var(--text);
+        color: var(--bg);
+        display: grid;
+        place-items: center;
+        box-shadow:
+          0 0 0 7px #04070f99,
+          0 0 44px #45e0ff66;
+      }
+      .badge svg {
+        position: absolute;
+        inset: 5%;
+        width: 90%;
+        animation: spin 18s linear infinite;
+      }
+      .badge text {
+        font: 800 15px var(--dis);
+        letter-spacing: 1.6px;
+      }
+      .badge b {
+        width: 44%;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: var(--bg);
+        display: grid;
+        place-items: center;
+      }
+      .badge b::after {
+        content: "";
+        width: 34%;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: var(--a);
+        box-shadow: 0 0 16px var(--a);
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(1turn);
+        }
+      }
+      @keyframes run {
+        to {
+          transform: translateX(-50%);
+        }
+      }
+      .rib {
+        position: absolute;
+        left: -4%;
+        right: -4%;
+        z-index: 5;
+        padding: 13px 0;
+        white-space: nowrap;
+        overflow: hidden;
+        font: 700 clamp(16px, 1.7vw, 23px)/1.3 var(--dis);
+      }
+      .rib div {
+        display: inline-flex;
+        animation: run 46s linear infinite;
+      }
+      .rib span {
+        padding-inline: 26px;
+        position: relative;
+      }
+      .rib span::after {
+        content: "";
+        position: absolute;
+        right: -5px;
+        top: 50%;
+        width: 10px;
+        height: 10px;
+        margin-top: -5px;
+        border-radius: 50%;
+        background: currentColor;
+      }
+      .rib.one {
+        bottom: 48px;
+        background: var(--a);
+        color: #03121a;
+        transform: rotate(-2.6deg);
+        box-shadow: 0 12px 40px #0008;
+      }
+      .rib.two {
+        bottom: 50px;
+        z-index: 4;
+        background: #0c1430;
+        color: #a9b8dc;
+        transform: rotate(2.2deg);
+        border-block: 1px solid var(--line);
+      }
+      .rib.two div {
+        animation-direction: reverse;
+        animation-duration: 58s;
+      }
+      @media (max-width: 860px) {
+        .hero {
+          height: clamp(690px, 186vw, 790px);
+        }
+        .hero h1 {
+          left: 0;
+          right: 0;
+          text-align: center;
+          top: 82px;
+          transform: rotate(-4deg);
+          transform-origin: center;
+          font-size: clamp(56px, 17vw, 84px);
+        }
+        .out {
+          left: 0;
+          right: 0;
+          text-align: center;
+          top: clamp(182px, 48vw, 214px);
+          font-size: clamp(34px, 10.4vw, 64px);
+          -webkit-text-stroke-width: 3.4px;
+        }
+        .pic {
+          right: 50%;
+          transform: translateX(50%);
+          width: min(430px, 104vw);
+        }
+        .badge {
+          right: 12px;
+          bottom: 124px;
+          width: 96px;
+        }
+        .rib.one {
+          bottom: 36px;
+        }
+        .rib.two {
+          bottom: 38px;
+        }
+      }
+      .intro {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 26px 48px;
+        align-items: end;
+        padding: 40px 0 54px;
+      }
+      .intro p {
+        font-size: clamp(19px, 1.8vw, 23px);
+        line-height: 1.5;
+        font-weight: 500;
+        max-width: 43em;
+        margin-bottom: 18px;
+        text-wrap: pretty;
+      }
+      .intro b {
+        color: var(--a);
+      }
+      @media (max-width: 860px) {
+        .intro {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+      .stats {
+        border-block: 1px solid var(--line);
+        background: #060b18b3;
+      }
+      .stats .wrap {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+      .stats .wrap div {
+        padding: 28px 20px;
+        border-left: 1px solid var(--line);
+      }
+      .stats .wrap div:first-child {
+        border: 0;
+        padding-left: 0;
+      }
+      .stats b {
+        display: block;
+        font: 700 clamp(26px, 3.2vw, 42px)/1.05 var(--dis);
+        letter-spacing: -0.04em;
+        margin-bottom: 8px;
+      }
+      .stats span {
+        color: var(--mute);
+        font-size: 16px;
+        line-height: 1.35;
+        display: block;
+      }
+      @media (max-width: 860px) {
+        .stats .wrap {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .stats .wrap div {
+          padding: 22px 12px 22px 0;
+          border: 0;
+        }
+      }
+    </style>
+    <nav class="top" aria-label="Main">
+      <a class="me" href="#top" aria-label="Sparsh Jain, back to top">SJ</a
+      ><a class="x" href="#sales">Forecasting</a
+      ><a class="x" href="#hemo">HemoTrace</a><a href="#work">Work</a
+      ><a href="#journey">Journey</a><a class="x" href="#toolkit">Toolkit</a
+      ><a href="#contact">Contact</a>
+    </nav>
+    <main id="top">
+      <section class="hero" aria-label="Introduction">
+        <h1>Sparsh Jain</h1>
+        <p class="out">
+          <span>Hi, I’m an</span><span>AI &amp; ML</span><span>developer</span>
+        </p>
+        <img
+          class="pic"
+          src="images/sparsh.webp"
+          width="1080"
+          height="970"
+          alt="Portrait of Sparsh Jain, smiling, in a black shirt"
+        />
+        <div class="badge" aria-hidden="true">
+          <svg viewBox="0 0 140 140">
+            <path
+              id="c"
+              d="M70 70m-52 0a52 52 0 1 1 104 0a52 52 0 1 1-104 0"
+              fill="none"
+            />
+            <text textLength="318">
+              <textPath href="#c">Train • Test • Deploy • Repeat •</textPath>
+            </text></svg
+          ><b></b>
+        </div>
+        <div class="rib two" aria-hidden="true"><div id="r2"></div></div>
+        <div class="rib one" aria-hidden="true"><div id="r1"></div></div>
+      </section>
+      <div class="wrap intro">
+        <div>
+          <p>
+            Final-year Computer Science student at <b>VIT Bhopal</b> and former
+            AI and Data Science Intern at <b>XYlofy AI</b>. I work across
+            software development, AI and machine learning with Java, Python, SQL
+            and DSA, building intelligent solutions people can use.
+          </p>
+          <div class="row">
+            <span class="chip">AWS Certified</span
+            ><span class="chip">Oracle Certified, Java</span
+            ><span class="chip">B.Tech CSE, class of 2027</span
+            ><span class="chip">Sagar, Madhya Pradesh</span>
+          </div>
+        </div>
+        <div class="row">
+          <a class="btn on" href="#work">See my work</a
+          ><a class="btn" href="#contact">Get in touch</a>
+        </div>
+      </div>
+      <section class="stats" aria-label="Achievements">
+        <div class="wrap">
+          <div>
+            <b>Top 2%</b
+            ><span>nationwide, NPTEL Introduction to Machine Learning</span>
+          </div>
+          <div>
+            <b>9.13 / 10</b
+            ><span>CGPA, B.Tech Computer Science and Engineering</span>
+          </div>
+          <div>
+            <b>7</b><span>projects in AI, computer vision and web</span>
+          </div>
+          <div><b>8</b><span>certificates, including AWS and Oracle</span></div>
+        </div>
+      </section>
+
+      <style>
+        .ct {
+          display: grid;
+          grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+          gap: 36px 60px;
+          align-items: end;
+          margin-bottom: 46px;
+        }
+        .facts {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 12px;
+        }
+        .facts div {
+          background: var(--raise);
+          border-radius: 16px;
+          padding: 17px 18px;
+        }
+        .facts b {
+          display: block;
+          font: 700 clamp(22px, 2.4vw, 31px)/1.1 var(--dis);
+          letter-spacing: -0.04em;
+        }
+        .facts span {
+          color: var(--mute);
+          font-size: 15px;
+          line-height: 1.35;
+          display: block;
+          margin-top: 6px;
+        }
+        .stage {
+          margin-top: 16px;
+          background: var(--panel);
+          border: 1px solid var(--line);
+          border-radius: 24px;
+          padding: clamp(18px, 3vw, 36px);
+          display: grid;
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr);
+          gap: 28px 44px;
+          align-items: center;
+        }
+        .stage p {
+          color: #c6d4ec;
+          margin-top: 12px;
+        }
+        .stage .big {
+          font: 700 clamp(34px, 4.3vw, 54px)/1 var(--dis);
+          letter-spacing: -0.05em;
+          color: var(--a);
+          margin-top: 22px;
+        }
+        .stage .big + p {
+          margin-top: 8px;
+          font-size: 16px;
+        }
+        .plot {
+          min-height: 350px;
+        }
+        .plot svg {
+          display: block;
+          width: 100%;
+          height: 330px;
+          overflow: visible;
+        }
+        .plot text {
+          fill: var(--mute);
+          font:
+            13px "Instrument Sans",
+            system-ui,
+            sans-serif;
+        }
+        .tip {
+          min-height: 26px;
+          font-size: 16px;
+          font-weight: 600;
+          margin-bottom: 6px;
+        }
+        .shots {
+          display: grid;
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          gap: 12px;
+          margin-top: 16px;
+        }
+        .shots button {
+          padding: 0;
+          border: 1px solid var(--line);
+          border-radius: 14px;
+          overflow: hidden;
+          background: #0b1225;
+          text-align: left;
+          cursor: zoom-in;
+          transition:
+            transform 0.25s var(--ease),
+            border-color 0.2s;
+        }
+        .shots button:hover {
+          transform: translateY(-4px);
+          border-color: var(--a);
+        }
+        .shots img {
+          width: 100%;
+          aspect-ratio: 16/10;
+          object-fit: cover;
+          object-position: top;
+        }
+        .shots span {
+          display: block;
+          padding: 9px 12px;
+          font-size: 15px;
+          font-weight: 600;
+        }
+        .end {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 16px;
+          justify-content: space-between;
+          align-items: center;
+          margin-top: 26px;
+        }
+        .end p {
+          color: var(--mute);
+          max-width: 46em;
+        }
+        @media (max-width: 860px) {
+          .ct,
+          .stage {
+            grid-template-columns: minmax(0, 1fr);
+          }
+          .shots {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+          }
+        }
+      </style>
+      <section class="sec solid" id="sales">
+        <div class="wrap">
+          <div class="ct">
+            <div>
+              <p class="kick">
+                Case study, internship at XYlofy AI, June to July 2026
+              </p>
+              <h2>Forecasting sales, and proving the forecast works</h2>
+              <p class="lead">
+                A sales forecasting and demand intelligence system built on four
+                years of store orders. It predicts the next three months, flags
+                unusual weeks and groups products by how they sell.
+              </p>
+            </div>
+            <div class="facts">
+              <div><b>9,800</b><span>order rows analysed</span></div>
+              <div><b>4</b><span>forecasting methods compared</span></div>
+              <div>
+                <b>12</b><span>tests on months the models never saw</span>
+              </div>
+              <div>
+                <b>20%</b><span>less error than repeating last year</span>
+              </div>
+            </div>
+          </div>
+          <div
+            class="pills"
+            id="stabs"
+            role="group"
+            aria-label="Choose a view"
+          ></div>
+          <div class="stage">
+            <div id="stxt"></div>
+            <div class="plot">
+              <div class="tip" id="tip"></div>
+              <svg id="chart" role="img"></svg>
+            </div>
+          </div>
+          <div class="shots" data-p="sales"></div>
+          <div class="end">
+            <p>
+              Python, XGBoost, Statsmodels, Scikit-learn, K-Means, Isolation
+              Forest, Plotly, Streamlit
+            </p>
+            <div class="row">
+              <a
+                class="btn on"
+                href="https://salesforecastingdashboard.streamlit.app/"
+                target="_blank"
+                rel="noopener"
+                >Open live app</a
+              ><a
+                class="btn"
+                href="https://github.com/Sparsh0227/SalesForecasting_SparshJain"
+                target="_blank"
+                rel="noopener"
+                >View code</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <style>
+        .pipe {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr) minmax(
+              0,
+              1.15fr
+            );
+          gap: 0;
+          align-items: stretch;
+          background: var(--panel);
+          border: 1px solid var(--line);
+          border-radius: 24px;
+          overflow: hidden;
+          margin-top: 16px;
+        }
+        .pipe > div {
+          padding: 22px;
+        }
+        .pipe > div + div {
+          border-left: 1px solid var(--line);
+        }
+        .pipe h3 {
+          font-size: 18px;
+          margin-bottom: 14px;
+        }
+        .pipe canvas {
+          width: 100%;
+          height: 300px;
+          display: block;
+        }
+        .pipe small {
+          color: var(--mute);
+          font-size: 14px;
+        }
+        .hb {
+          display: grid;
+          gap: 13px;
+          margin-top: 4px;
+        }
+        .hb div {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr) auto;
+          gap: 2px 10px;
+          font-size: 15.5px;
+          font-weight: 600;
+          color: var(--mute);
+        }
+        .hb i {
+          grid-column: 1/-1;
+          height: 10px;
+          border-radius: 9px;
+          background: #ffffff12;
+          overflow: hidden;
+        }
+        .hb i::before {
+          content: "";
+          display: block;
+          height: 100%;
+          width: var(--w);
+          border-radius: 9px;
+          background: #5d74a6;
+        }
+        .hb .on {
+          color: var(--text);
+        }
+        .hb .on i::before {
+          background: linear-gradient(90deg, var(--v), var(--a));
+        }
+        @media (max-width: 900px) {
+          .pipe {
+            grid-template-columns: minmax(0, 1fr);
+          }
+          .pipe > div + div {
+            border-left: 0;
+            border-top: 1px solid var(--line);
+          }
+          .pipe canvas {
+            height: 240px;
+          }
+        }
+      </style>
+      <section class="sec" id="hemo">
+        <div class="wrap">
+          <div class="ct">
+            <div>
+              <p class="kick">
+                Case study, deep learning research, June to July 2026
+              </p>
+              <h2>HemoTrace asks if a fingerprint can reveal a blood group</h2>
+              <p class="lead">
+                I trained convolutional networks with transfer learning on 8,000
+                fingerprint images, compared six approaches and deployed the
+                best one as a TensorFlow Lite web app.
+              </p>
+            </div>
+            <div class="facts">
+              <div>
+                <b>8,000</b><span>fingerprint images, split 80:20</span>
+              </div>
+              <div><b>8</b><span>blood groups to tell apart</span></div>
+              <div><b>6</b><span>experiments, one after another</span></div>
+              <div>
+                <b>50.6%</b
+                ><span>validation accuracy, against 12.5% by guessing</span>
+              </div>
+            </div>
+          </div>
+          <div
+            class="pills"
+            id="hx"
+            role="group"
+            aria-label="Choose an experiment"
+          ></div>
+          <div class="pipe">
+            <div>
+              <h3>Input image</h3>
+              <canvas id="fp"></canvas
+              ><small>Drawn illustration, not a real fingerprint</small>
+            </div>
+            <div>
+              <h3 id="hn">EfficientNetB0</h3>
+              <canvas id="cnn"></canvas><small id="hd"></small>
+            </div>
+            <div>
+              <h3>Validation accuracy</h3>
+              <div class="hb" id="hb"></div>
+            </div>
+          </div>
+          <div class="shots" data-p="hemo"></div>
+          <div class="end">
+            <p>
+              A research demo, not a medical test. Python, TensorFlow, Keras,
+              EfficientNetB0, MobileNetV2, TensorFlow Lite, Streamlit
+            </p>
+            <div class="row">
+              <a
+                class="btn on"
+                href="https://hemotrace.streamlit.app/"
+                target="_blank"
+                rel="noopener"
+                >Open live app</a
+              ><a
+                class="btn"
+                href="https://github.com/Sparsh0227/Hemotrace"
+                target="_blank"
+                rel="noopener"
+                >View code</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <style>
+        .live {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+          gap: 36px 64px;
+          align-items: center;
+        }
+        .calc {
+          background: var(--panel);
+          border: 1px solid #45e0ff4d;
+          border-radius: 24px;
+          padding: clamp(18px, 2.6vw, 30px);
+          box-shadow: 0 0 70px #45e0ff1f;
+        }
+        .f {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 14px 22px;
+        }
+        .f label {
+          font-size: 16px;
+          display: block;
+        }
+        .f label span {
+          display: flex;
+          justify-content: space-between;
+        }
+        .f output {
+          font-weight: 700;
+        }
+        .f .w {
+          grid-column: 1/-1;
+        }
+        input[type="range"] {
+          width: 100%;
+          height: 30px;
+          accent-color: var(--a);
+          margin: 0;
+        }
+        .tog {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 8px;
+          grid-column: 1/-1;
+        }
+        .tog button {
+          min-height: 42px;
+          padding: 0 14px;
+          border-radius: 12px;
+          border: 1px solid var(--line);
+          background: #0b1225;
+          font-size: 15px;
+          font-weight: 600;
+        }
+        .tog [aria-pressed="true"] {
+          background: #45e0ff24;
+          border-color: var(--a);
+          color: #c9f6ff;
+        }
+        .ans {
+          margin-top: 20px;
+          background: var(--a);
+          color: #03121a;
+          border-radius: 18px;
+          padding: 16px 20px;
+        }
+        .ans b {
+          display: block;
+          font: 800 clamp(30px, 4vw, 46px)/1.1 var(--dis);
+          letter-spacing: -0.05em;
+        }
+        .ans span {
+          font-weight: 600;
+          font-size: 16px;
+        }
+        @media (max-width: 860px) {
+          .live {
+            grid-template-columns: minmax(0, 1fr);
+          }
+        }
+      </style>
+      <section class="sec solid" id="try">
+        <div class="wrap live">
+          <div>
+            <p class="kick">Try one of my models</p>
+            <h2>What is this house worth?</h2>
+            <p class="lead">
+              This is my trained House Price model, running in your browser.
+              Change anything and it predicts again.
+            </p>
+            <p class="lead">
+              It learned from 545 sales and explains 66% of the variation in
+              price on houses it had not seen, with an average error of about
+              20%. The dataset has no location or currency, so rupees are
+              assumed. Use it to see how a model thinks, not to value a home.
+            </p>
+          </div>
+          <div class="calc">
+            <div class="f">
+              <label class="w" for="area"
+                ><span>Area <output id="o-area"></output></span
+                ><input
+                  type="range"
+                  id="area"
+                  min="1650"
+                  max="16200"
+                  step="50"
+                  value="5000"
+              /></label>
+              <label for="bedrooms"
+                ><span>Bedrooms <output id="o-bedrooms"></output></span
+                ><input
+                  type="range"
+                  id="bedrooms"
+                  min="1"
+                  max="6"
+                  value="3" /></label
+              ><label for="bathrooms"
+                ><span>Bathrooms <output id="o-bathrooms"></output></span
+                ><input
+                  type="range"
+                  id="bathrooms"
+                  min="1"
+                  max="4"
+                  value="2" /></label
+              ><label for="stories"
+                ><span>Floors <output id="o-stories"></output></span
+                ><input
+                  type="range"
+                  id="stories"
+                  min="1"
+                  max="4"
+                  value="2" /></label
+              ><label for="parking"
+                ><span>Parking <output id="o-parking"></output></span
+                ><input type="range" id="parking" min="0" max="3" value="1"
+              /></label>
+              <div class="tog" id="tog"></div>
+            </div>
+            <div class="ans" aria-live="polite">
+              <b id="price"></b><span id="range"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <style>
+        .grid {
+          display: grid;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 18px;
+          margin-top: 24px;
+        }
+        .card {
+          display: flex;
+          flex-direction: column;
+          padding: 0;
+          text-align: left;
+          background: var(--panel);
+          border: 1px solid var(--line);
+          border-radius: 20px;
+          overflow: hidden;
+          transition:
+            transform 0.3s var(--ease),
+            border-color 0.2s,
+            box-shadow 0.3s;
+        }
+        .card:hover {
+          transform: translateY(-6px);
+          border-color: var(--a);
+          box-shadow: 0 20px 50px #45e0ff1f;
+        }
+        .card[hidden] {
+          display: none;
+        }
+        .card.w2 {
+          grid-column: span 2;
+        }
+        .card .im {
+          position: relative;
+          width: 100%;
+          height: clamp(200px, 20vw, 262px);
+          overflow: hidden;
+          background: #0b1225;
+        }
+        .card .im img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          object-position: top;
+          transition: transform 0.7s var(--ease);
+        }
+        .card:hover .im img {
+          transform: scale(1.04);
+        }
+        .card em {
+          position: absolute;
+          left: 12px;
+          bottom: 12px;
+          box-shadow: 0 4px 14px #0006;
+          font-style: normal;
+          font-weight: 700;
+          font-size: 14px;
+          background: var(--a);
+          color: #03121a;
+          padding: 5px 11px;
+          border-radius: 99px;
+        }
+        .card em.v {
+          background: #c9bfff;
+        }
+        .card .tx {
+          padding: 18px 20px 20px;
+          display: flex;
+          flex-direction: column;
+          gap: 9px;
+          flex: 1;
+        }
+        .card .m {
+          display: flex;
+          justify-content: space-between;
+          gap: 10px;
+          color: var(--mute);
+          font-size: 15px;
+        }
+        .card p {
+          color: #c6d4ec;
+          font-size: 16px;
+          line-height: 1.5;
+        }
+        .tags {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 6px;
+          margin-top: auto;
+          padding-top: 6px;
+        }
+        .tags span {
+          font-size: 14px;
+          background: #ffffff0f;
+          border-radius: 7px;
+          padding: 3px 9px;
+          color: #cfe0fa;
+        }
+        .open {
+          color: var(--a);
+          font-weight: 700;
+          font-size: 16px;
+        }
+        @media (max-width: 1000px) {
+          .grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+          }
+        }
+        @media (max-width: 640px) {
+          .grid {
+            grid-template-columns: minmax(0, 1fr);
+          }
+          .card.w2 {
+            grid-column: auto;
+          }
+        }
+      </style>
+      <section class="sec" id="work">
+        <div class="wrap">
+          <h2>Everything I’ve built</h2>
+          <p class="lead">
+            Seven projects. Open any card for screenshots, results and links.
+          </p>
+          <div
+            class="pills"
+            id="fil"
+            role="group"
+            aria-label="Filter projects"
+            style="margin-top: 26px"
+          ></div>
+          <div class="grid" id="grid"></div>
+        </div>
+      </section>
+
+      <style>
+        .tl {
+          margin-top: 46px;
+          position: relative;
+          padding-left: 34px;
+        }
+        .tl::before {
+          content: "";
+          position: absolute;
+          left: 8px;
+          top: 8px;
+          bottom: 10px;
+          width: 2px;
+          background: linear-gradient(var(--a), var(--v));
+        }
+        .tl li {
+          position: relative;
+          display: grid;
+          grid-template-columns: 190px minmax(0, 1fr);
+          gap: 4px 28px;
+          padding-bottom: 34px;
+        }
+        .tl li:last-child {
+          padding-bottom: 0;
+        }
+        .tl li::before {
+          content: "";
+          position: absolute;
+          left: -33px;
+          top: 6px;
+          width: 12px;
+          height: 12px;
+          border-radius: 50%;
+          background: var(--bg);
+          border: 3px solid var(--a);
+          box-shadow: 0 0 14px #45e0ff99;
+        }
+        .tl .hi::before {
+          background: var(--a);
+        }
+        .tl span {
+          color: var(--mute);
+          font-size: 16px;
+        }
+        .tl h3 {
+          font-size: 19px;
+        }
+        .tl p {
+          color: #c6d4ec;
+          margin-top: 6px;
+          font-size: 16.5px;
+          max-width: 64ch;
+        }
+        @media (max-width: 700px) {
+          .tl li {
+            grid-template-columns: minmax(0, 1fr);
+          }
+        }
+        .cert {
+          display: grid;
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          gap: 14px;
+          margin-top: 34px;
+        }
+        .cert li {
+          border: 1px solid var(--line);
+          border-radius: 18px;
+          background: var(--panel);
+          padding: 18px;
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+          gap: 26px;
+          min-height: 172px;
+        }
+        .cert .hi {
+          background: linear-gradient(150deg, #0e4a63, #2a2370);
+          border-color: #45e0ff66;
+        }
+        .cert h3 {
+          font-size: 16.5px;
+          line-height: 1.35;
+        }
+        .cert p {
+          color: #c6d4ec;
+          font-size: 15.5px;
+          line-height: 1.4;
+        }
+        .cert b {
+          color: #fff;
+        }
+        @media (max-width: 980px) {
+          .cert {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+          }
+        }
+        @media (max-width: 480px) {
+          .cert {
+            grid-template-columns: minmax(0, 1fr);
+          }
+          .cert li {
+            min-height: 0;
+          }
+        }
+        .nn {
+          position: relative;
+          margin-top: 36px;
+          border: 1px solid var(--line);
+          border-radius: 24px;
+          background: var(--panel);
+          padding: clamp(18px, 3vw, 38px);
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: clamp(44px, 20vw, 300px);
+        }
+        .nn svg {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          pointer-events: none;
+        }
+        .nn path {
+          fill: none;
+          stroke: #7fa6e6;
+          stroke-opacity: 0.16;
+          stroke-width: 1.2;
+        }
+        .nn path.on {
+          stroke: var(--a);
+          stroke-opacity: 1;
+          stroke-width: 2;
+        }
+        .nn div {
+          position: relative;
+          display: flex;
+          flex-direction: column;
+          justify-content: space-around;
+          gap: 7px;
+        }
+        .nn button {
+          border: 0;
+          background: none;
+          padding: 5px 0;
+          min-height: 34px;
+          font-size: clamp(15px, 1.4vw, 18px);
+          font-weight: 600;
+          line-height: 1.2;
+          display: flex;
+          gap: 12px;
+          align-items: center;
+          transition: color 0.2s;
+        }
+        .nn button i {
+          flex: none;
+          width: 13px;
+          height: 13px;
+          border-radius: 50%;
+          background: #5d74a6;
+          transition:
+            background 0.2s,
+            box-shadow 0.2s;
+        }
+        .nn .l button {
+          justify-content: flex-end;
+          text-align: right;
+        }
+        .nn .r button {
+          min-height: 48px;
+          text-align: left;
+        }
+        .nn.act button {
+          color: #6d7fa3;
+        }
+        .nn.act button.on {
+          color: #fff;
+        }
+        .nn button.on i {
+          background: var(--a);
+          box-shadow: 0 0 14px var(--a);
+        }
+      </style>
+      <section class="sec solid" id="journey">
+        <div class="wrap">
+          <h2>From MATLAB basics to deployed models</h2>
+          <ol class="tl" id="tl"></ol>
+        </div>
+      </section>
+      <section class="sec" id="certificates">
+        <div class="wrap">
+          <h2>Certificates</h2>
+          <ul class="cert" id="cert"></ul>
+          <p style="margin-top: 24px">
+            <a
+              class="btn"
+              href="https://www.linkedin.com/in/sparshjain0227/details/certifications/"
+              target="_blank"
+              rel="noopener"
+              >See them on LinkedIn</a
+            >
+          </p>
+        </div>
+      </section>
+      <section class="sec solid" id="toolkit">
+        <div class="wrap">
+          <h2>My toolkit, as a network</h2>
+          <p class="lead">
+            Point at or tap a skill to see where I used it, or a project to see
+            what it runs on.
+          </p>
+          <div class="nn" id="nn">
+            <svg aria-hidden="true"></svg>
+            <div class="l"></div>
+            <div class="r"></div>
+          </div>
+          <p class="lead">
+            Also: Java (Oracle certified), SQL, AWS, Git and GitHub, and core
+            subjects in object-oriented programming, operating systems and
+            database management systems.
+          </p>
+        </div>
+      </section>
+    </main>
+    <style>
+      footer {
+        padding: clamp(80px, 11vw, 150px) 0 30px;
+      }
+      footer h2 {
+        font-size: clamp(38px, 7.4vw, 96px);
+      }
+      footer .mail {
+        font: 600 clamp(18px, 2.5vw, 30px)/1.3 var(--dis);
+        letter-spacing: -0.03em;
+        overflow-wrap: anywhere;
+      }
+      footer .g {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 22px 40px;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 34px;
+      }
+      footer small {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 8px;
+        margin-top: clamp(60px, 8vw, 110px);
+        padding-top: 22px;
+        border-top: 1px solid var(--line);
+        color: var(--mute);
+        font-size: 15px;
+      }
+      dialog {
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        padding: 0;
+        background: #080d1b;
+        color: var(--text);
+        width: min(1060px, calc(100vw - 24px));
+        max-height: calc(100dvh - 24px);
+        overflow: auto;
+      }
+      dialog::backdrop {
+        background: #02040acc;
+        -webkit-backdrop-filter: blur(6px);
+        backdrop-filter: blur(6px);
+      }
+      .dh {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 14px;
+        padding: 14px 20px;
+        background: #080d1bf2;
+        border-bottom: 1px solid var(--line);
+      }
+      .dh .btn {
+        min-height: 44px;
+        padding: 0 18px;
+      }
+      .view {
+        background: #0d1530;
+        position: relative;
+      }
+      .view img {
+        width: 100%;
+        max-height: 62vh;
+        object-fit: contain;
+        margin: auto;
+      }
+      .view.ph img {
+        padding: 16px 0;
+      }
+      .dn {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 20px;
+        font-weight: 600;
+      }
+      .dn .btn {
+        min-height: 44px;
+        padding: 0 16px;
+      }
+      .th {
+        display: flex;
+        gap: 10px;
+        overflow-x: auto;
+        padding: 4px 20px 8px;
+      }
+      .th button {
+        flex: none;
+        width: 118px;
+        padding: 0;
+        border: 2px solid transparent;
+        border-radius: 10px;
+        overflow: hidden;
+        background: #111a33;
+      }
+      .th [aria-pressed="true"] {
+        border-color: var(--a);
+      }
+      .th img {
+        width: 100%;
+        aspect-ratio: 16/10;
+        object-fit: cover;
+        object-position: top;
+      }
+      .db {
+        display: grid;
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+        gap: 26px 44px;
+        padding: 20px 20px 28px;
+      }
+      .db li {
+        position: relative;
+        padding-left: 22px;
+        margin-top: 9px;
+      }
+      .db li::before {
+        content: "";
+        position: absolute;
+        left: 2px;
+        top: 0.6em;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--a);
+      }
+      .db .n {
+        font: 700 clamp(32px, 4.5vw, 50px)/1.05 var(--dis);
+        letter-spacing: -0.05em;
+        color: var(--a);
+      }
+      .db .d {
+        color: #c6d4ec;
+        font-size: 18px;
+        margin-bottom: 18px;
+      }
+      @media (max-width: 700px) {
+        .db {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+    </style>
+    <footer id="contact">
+      <div class="wrap">
+        <h2>Let’s build something intelligent</h2>
+        <div class="g">
+          <div class="row">
+            <a class="mail" href="mailto:jainsparsh235@gmail.com"
+              >jainsparsh235@gmail.com</a
+            ><button class="btn on" id="copy" type="button">Copy email</button>
+          </div>
+          <div class="row">
+            <a
+              class="btn"
+              href="https://www.linkedin.com/in/sparshjain0227/"
+              target="_blank"
+              rel="noopener"
+              >LinkedIn</a
+            ><a
+              class="btn"
+              href="https://github.com/Sparsh0227"
+              target="_blank"
+              rel="noopener"
+              >GitHub</a
+            ><a
+              class="btn"
+              href="https://www.geeksforgeeks.org/profile/sparshjain0227"
+              target="_blank"
+              rel="noopener"
+              >GeeksforGeeks</a
+            >
+          </div>
+        </div>
+        <small
+          ><span>Sparsh Jain, Sagar, Madhya Pradesh, India</span
+          ><span>Project screens show sample data</span></small
+        >
+      </div>
+    </footer>
+    <dialog id="dlg" aria-labelledby="dt">
+      <div class="dh">
+        <h3 id="dt"></h3>
+        <button class="btn" id="dx" type="button">Close</button>
+      </div>
+      <div class="view" id="dv"><img id="di" alt="" /></div>
+      <div class="dn">
+        <button class="btn" id="dp" type="button">Previous</button
+        ><span id="dc"></span
+        ><button class="btn" id="dq" type="button">Next</button>
+      </div>
+      <div class="th" id="th"></div>
+      <div class="db" id="db"></div>
+    </dialog>
+
+    <script>
+      {
+        const D = {
+          m0: "2015-01",
+          seg: {
+            Furniture: {
+              h: [
+                6217, 1840, 14243, 7945, 6913, 13145, 10821, 7125, 23816, 12304,
+                21471, 30637, 11740, 3134, 8723, 10476, 9375, 7541, 13667, 9639,
+                25085, 11664, 30198, 22812, 7623, 3926, 12273, 13212, 14893,
+                12451, 12570, 11910, 26755, 11813, 31784, 36605, 5930, 6774,
+                10893, 9066, 16958, 17032, 11376, 15419, 28517, 21884, 37057,
+                31407,
+              ],
+              f: [12029, 8070, 15683],
+              e: 29,
+            },
+            Technology: {
+              h: [
+                3143, 1609, 32360, 8973, 9600, 8436, 7839, 8937, 30384, 11938,
+                30073, 20573, 4518, 3449, 10144, 11161, 11643, 6435, 10235,
+                15445, 19017, 10705, 23874, 35632, 5620, 12259, 21568, 14891,
+                28833, 16372, 12847, 9672, 19425, 31533, 27141, 21801, 16493,
+                5768, 33429, 12261, 13375, 16937, 23210, 17619, 26029, 32856,
+                49409, 21985,
+              ],
+              f: [14016, 12117, 26850],
+              e: 36,
+            },
+            "Office Supplies": {
+              h: [
+                4845, 1072, 8602, 10989, 7132, 12742, 15121, 11055, 27423, 7211,
+                26363, 16956, 1809, 5368, 13473, 12518, 8942, 9623, 4706, 11735,
+                19031, 8642, 21178, 16099, 5300, 6794, 17325, 10577, 12932,
+                10902, 12904, 8960, 23013, 16237, 20142, 37333, 21053, 7378,
+                14541, 14215, 13494, 14221, 10239, 29800, 31608, 22708, 31472,
+                29638,
+              ],
+              f: [18822, 16315, 25158],
+              e: 38,
+            },
+            Central: {
+              h: [
+                1534, 1233, 5828, 3712, 4045, 9374, 6741, 3022, 34255, 8966,
+                13904, 10307, 2511, 2528, 6281, 11642, 8624, 3713, 7606, 9301,
+                7579, 7000, 18903, 16738, 5942, 1116, 12603, 7462, 11744, 6553,
+                7953, 6983, 17270, 25802, 16910, 25335, 21196, 3335, 15505,
+                3383, 11397, 8494, 8871, 6253, 17343, 11813, 15155, 18883,
+              ],
+              f: [11055, 3490, 12878],
+              e: 53,
+            },
+            East: {
+              h: [
+                436, 200, 5458, 3055, 7250, 10759, 3403, 4582, 25293, 8945,
+                33573, 24698, 4564, 6463, 3468, 7779, 7309, 7443, 11716, 9384,
+                29401, 6302, 34725, 24672, 4860, 3150, 16765, 17770, 22258,
+                11188, 8524, 8692, 20199, 15065, 22637, 27404, 5383, 4969, 7691,
+                9251, 6119, 14917, 12322, 20742, 31520, 32295, 45634, 19285,
+              ],
+              f: [9806, 9531, 13816],
+              e: 48,
+            },
+            South: {
+              h: [
+                9297, 2029, 32911, 12069, 5779, 4560, 1829, 6770, 7175, 4814,
+                7385, 8756, 4966, 1157, 10322, 5718, 1984, 7354, 2197, 5585,
+                13592, 4086, 7796, 5320, 4082, 15613, 4238, 2966, 11960, 3456,
+                6562, 3050, 12023, 3091, 15597, 10897, 4816, 2183, 6644, 9448,
+                10944, 8934, 2865, 10372, 10183, 12137, 28431, 15210,
+              ],
+              f: [10984, 10965, 19854],
+              e: 58,
+            },
+            West: {
+              h: [
+                2939, 1058, 11009, 9070, 6570, 9629, 21809, 12743, 14901, 8729,
+                23045, 24406, 6027, 1804, 12268, 9015, 12043, 5089, 7090, 12548,
+                12563, 13623, 13826, 27813, 3658, 3100, 17559, 10482, 10694,
+                18527, 15281, 11818, 19701, 15625, 23923, 32103, 12082, 9435,
+                29024, 13460, 15366, 15845, 20768, 25471, 27107, 21203, 28718,
+                29652,
+              ],
+              f: [14291, 11870, 26507],
+              e: 24,
+            },
+          },
+          wk0: "2015-01-04",
+          wk: [
+            305, 4619, 4131, 3093, 2528, 969, 2771, 225, 2290, 4031, 4140,
+            37704, 3999, 10364, 8418, 2198, 5660, 4975, 6332, 3968, 6242, 6523,
+            8570, 8683, 11139, 5144, 3158, 6291, 1388, 21590, 3256, 13454, 3188,
+            4366, 4902, 4235, 29959, 20686, 17249, 11781, 4751, 10468, 3883,
+            14794, 14935, 15131, 26794, 16191, 13186, 8971, 23416, 10633, 15881,
+            1973, 1720, 359, 10315, 3249, 2072, 4777, 1854, 6066, 5376, 13310,
+            5013, 2874, 6434, 11463, 4604, 11806, 7775, 4905, 4418, 6551, 9419,
+            4550, 7687, 6243, 4015, 4291, 10366, 3955, 7540, 3838, 7273, 7086,
+            15773, 8162, 8244, 24096, 18316, 9591, 3988, 9674, 5589, 6123,
+            15493, 27965, 15075, 13504, 20712, 15675, 11315, 22843, 10422, 5770,
+            2175, 3227, 2662, 17926, 3822, 2920, 2628, 14419, 14129, 14903,
+            4575, 7146, 9674, 15503, 7107, 2779, 10158, 4768, 8771, 23368,
+            12067, 10913, 10714, 10503, 7617, 9571, 4432, 9717, 9930, 5046,
+            6792, 3784, 14460, 17559, 14921, 16528, 13849, 9753, 28412, 7439,
+            12415, 6626, 16321, 20640, 12642, 27368, 23325, 18961, 25450, 17948,
+            16060, 9061, 7333, 13699, 9476, 5776, 5410, 5648, 4510, 6164, 6965,
+            8779, 26030, 19383, 10152, 5103, 7632, 5293, 11607, 11772, 14572,
+            4357, 6582, 6481, 15095, 6319, 17261, 11590, 9999, 10896, 9619,
+            5206, 11129, 22223, 15330, 20947, 17672, 20166, 26104, 12296, 21536,
+            16510, 13271, 21535, 29017, 20016, 30572, 22213, 35999, 21537,
+            11543, 19457, 15211,
+          ],
+          an: {
+            "Isolation Forest": [0, 5, 7, 11, 28, 36, 54, 55, 60, 202, 204],
+            "Z-Score": [0, 5, 7, 28, 55],
+          },
+          cl: [
+            ["Accessories", 164187, 38, 0],
+            ["Appliances", 104618, 40, 2],
+            ["Art", 26705, 17, 2],
+            ["Binders", 200029, 22, 0],
+            ["Bookcases", 113813, 24, 2],
+            ["Chairs", 322823, 7, 0],
+            ["Copiers", 146248, 85, 1],
+            ["Envelopes", 16128, -3, 2],
+            ["Fasteners", 3002, 16, 2],
+            ["Furnishings", 89212, 29, 2],
+            ["Labels", 12348, 12, 2],
+            ["Machines", 189239, 8, 1],
+            ["Paper", 76828, 25, 2],
+            ["Phones", 327782, 12, 0],
+            ["Storage", 219343, 13, 0],
+            ["Supplies", 46420, 193, 3],
+            ["Tables", 202811, 16, 0],
+          ],
+          house: {
+            b: 14.321732,
+            c: {
+              area: 4.9489e-5,
+              bedrooms: 0.029471775,
+              bathrooms: 0.16320429,
+              stories: 0.090131411,
+              parking: 0.044772489,
+              airconditioning_yes: 0.17480734,
+              basement_yes: 0.089312645,
+              furnishingstatus_furnished: 0.030648904,
+              "furnishingstatus_semi-furnished": 0.048617875,
+              furnishingstatus_unfurnished: -0.079266778,
+              guestroom_yes: 0.069789417,
+              hotwaterheating_yes: 0.163424227,
+              mainroad_yes: 0.117472804,
+              prefarea_yes: 0.126750577,
+            },
+            lo: 0.7764,
+            hi: 1.2813,
+            p: [
+              17, 17, 17, 17, 18, 18, 18, 18, 19, 21, 21, 21, 21, 22, 22, 22,
+              22, 22, 23, 23, 23, 23, 23, 24, 24, 24, 24, 24, 24, 24, 24, 24,
+              25, 25, 25, 25, 25, 25, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26,
+              26, 27, 27, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 29, 29, 29,
+              29, 29, 29, 29, 29, 29, 29, 30, 30, 30, 30, 30, 30, 30, 30, 30,
+              30, 30, 30, 30, 30, 31, 31, 31, 31, 31, 31, 31, 31, 31, 31, 31,
+              31, 31, 31, 31, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32,
+              32, 32, 32, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33,
+              33, 33, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 35, 35, 35,
+              35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35,
+              35, 35, 35, 36, 36, 36, 36, 36, 36, 36, 36, 36, 36, 36, 36, 36,
+              36, 36, 36, 37, 37, 37, 37, 37, 37, 37, 37, 37, 37, 37, 37, 37,
+              37, 37, 37, 37, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 39,
+              39, 39, 39, 39, 39, 39, 39, 39, 39, 39, 39, 40, 40, 40, 40, 40,
+              40, 40, 40, 40, 40, 40, 40, 40, 40, 41, 41, 41, 41, 41, 41, 41,
+              41, 42, 42, 42, 42, 42, 42, 42, 42, 42, 42, 42, 42, 42, 42, 42,
+              42, 42, 42, 42, 42, 42, 42, 42, 42, 42, 42, 43, 43, 43, 43, 43,
+              43, 43, 43, 43, 43, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44,
+              44, 44, 44, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45,
+              45, 45, 46, 46, 46, 46, 46, 46, 46, 46, 46, 46, 46, 46, 46, 47,
+              47, 47, 47, 47, 47, 47, 48, 48, 48, 48, 48, 48, 48, 49, 49, 49,
+              49, 49, 49, 49, 49, 49, 49, 49, 49, 49, 49, 49, 49, 49, 50, 50,
+              50, 50, 50, 50, 50, 51, 51, 51, 51, 51, 51, 52, 52, 52, 52, 52,
+              52, 52, 52, 52, 52, 52, 52, 52, 52, 52, 53, 53, 53, 54, 54, 54,
+              54, 54, 54, 54, 55, 55, 55, 55, 55, 55, 56, 56, 56, 56, 56, 56,
+              56, 56, 56, 56, 57, 57, 57, 57, 57, 57, 58, 58, 58, 58, 58, 58,
+              58, 58, 58, 59, 59, 59, 59, 59, 59, 59, 59, 59, 60, 60, 60, 60,
+              60, 60, 60, 60, 61, 61, 61, 61, 61, 61, 61, 62, 62, 62, 62, 63,
+              63, 63, 63, 63, 64, 64, 64, 64, 64, 64, 65, 65, 65, 65, 66, 66,
+              66, 66, 66, 66, 66, 66, 66, 66, 67, 67, 67, 67, 68, 68, 69, 69,
+              70, 70, 70, 70, 71, 72, 72, 72, 73, 73, 73, 73, 73, 74, 74, 74,
+              74, 74, 75, 75, 75, 77, 77, 78, 78, 79, 79, 79, 80, 80, 81, 81,
+              82, 84, 84, 84, 84, 84, 84, 85, 85, 86, 86, 86, 87, 88, 88, 89,
+              91, 91, 92, 92, 93, 96, 98, 98, 98, 101, 101, 108, 114, 122, 122,
+              122, 133,
+            ],
+          },
+        };
+        const $ = (i) => document.getElementById(i),
+          im = (n) => `images/${n}.webp`,
+          G = "https://github.com/Sparsh0227/",
+          calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
+        const press = (box, b) =>
+          box
+            .querySelectorAll("button")
+            .forEach((x) => x.setAttribute("aria-pressed", x === b));
+        const rib = (id, a) => {
+          $(id).innerHTML = Array(6)
+            .fill(a.map((x) => `<span>${x}</span>`).join(""))
+            .join("");
+        };
+        rib("r1", [
+          "Machine learning",
+          "Deep learning",
+          "Computer vision",
+          "Data science",
+          "Top 2% NPTEL",
+          "AWS Certified",
+        ]);
+        rib("r2", [
+          "TensorFlow",
+          "XGBoost",
+          "OpenCV",
+          "Scikit-learn",
+          "Streamlit",
+          "React",
+          "Java",
+          "Python",
+        ]);
+
+        /* projects */
+        const P = {
+          sales: {
+            t: "Sales Forecasting & Demand Intelligence",
+            c: ["AI / ML"],
+            k: "AI / ML",
+            y: "June to July 2026",
+            b: "Internship",
+            w2: 1,
+            d: "Forecasts three months of store sales, flags unusual weeks and groups products by demand.",
+            s: [
+              ["sales1", "Sales overview"],
+              ["sales2", "Three-month forecast"],
+              ["sales3", "Unusual weeks"],
+              ["sales4", "Product groups"],
+              ["sales_m", "On a phone"],
+            ],
+            w: [
+              "Plays back four years of sales as a race chart",
+              "Compared Holt-Winters, XGBoost and SARIMA with a simple baseline",
+              "Tested each one 12 times on three months it had never seen",
+              "Flagged 11 of 209 weeks with Isolation Forest and z-scores",
+              "Grouped 17 product types with K-Means",
+            ],
+            n: "22.3%",
+            r: "average error for the best method, Holt-Winters. That is about 20% less error than assuming each month repeats last year.",
+            g: ["Python", "XGBoost", "Scikit-learn", "Streamlit"],
+            u: G + "SalesForecasting_SparshJain",
+            l: "https://salesforecastingdashboard.streamlit.app/",
+          },
+          hemo: {
+            t: "HemoTrace",
+            c: ["AI / ML", "Computer vision"],
+            k: "Computer vision",
+            y: "June to July 2026",
+            b: "Live app",
+            d: "Classifies eight blood groups from fingerprint images with EfficientNetB0 transfer learning.",
+            s: [
+              ["hemo1", "Fingerprint scanner"],
+              ["hemo2", "Prediction on a test pattern"],
+              ["hemo3", "Research report"],
+              ["hemo_m", "On a phone"],
+            ],
+            w: [
+              "Trained and tested on 8,000 images with an 80:20 split",
+              "Compared EfficientNetB0, MobileNetV2, CLAHE and Gabor filtering",
+              "Deployed the best model with TensorFlow Lite",
+              "Clearly marked as research, not a medical test",
+            ],
+            n: "50.6%",
+            r: "validation accuracy across eight groups. Guessing would get 12.5%.",
+            g: ["TensorFlow", "Keras", "EfficientNetB0", "TFLite"],
+            u: G + "Hemotrace",
+            l: "https://hemotrace.streamlit.app/",
+          },
+          solar: {
+            t: "Solar-IQ",
+            c: ["AI / ML", "Computer vision"],
+            k: "Computer vision",
+            y: "July to December 2026",
+            b: "Live app",
+            d: "Reads a rooftop image, finds the usable area, lays out solar panels and estimates energy, cost and payback.",
+            s: [
+              ["siq1", "Panels and roof zones"],
+              ["siq2", "Input and settings"],
+              ["siq3", "Recommendations"],
+            ],
+            w: [
+              "Separates the roof from its surroundings with OpenCV",
+              "Marks tanks, skylights and shadows as obstacles",
+              "Fits real panel sizes with walkways and row gaps",
+              "Uses PVGIS solar data, or a typical Indian average when it is offline",
+            ],
+            n: "24 panels",
+            r: "planned on the sample roof: 203 m² usable out of 512 m², after 20 obstacles and safety gaps.",
+            g: ["Python", "OpenCV", "PVGIS API", "Streamlit"],
+            u: G + "Solar-IQ",
+            l: "https://solar-iq.streamlit.app/",
+          },
+          hosp: {
+            t: "Hospital Management System",
+            c: ["Web"],
+            k: "Full-stack web",
+            y: "July 2025",
+            b: "MERN",
+            w2: 1,
+            d: "Patients book appointments, doctors run their day, nurses record medication and admins manage staff.",
+            s: [
+              ["hosp1", "Home page"],
+              ["hosp2", "Booking"],
+              ["hosp4", "Patient portal"],
+              ["hosp5", "Doctor portal"],
+              ["hosp3", "Admin portal"],
+              ["hosp_m", "On a phone"],
+            ],
+            w: [
+              "Separate portals for patients, doctors, nurses and admins",
+              "Stops two patients booking the same doctor and time",
+              "Checks who is signed in, and their role, on every private route",
+              "Works on phones as well as laptops",
+            ],
+            n: "4 portals",
+            r: "behind one sign-in page, with 21 automated tests covering who can see and change what.",
+            g: ["MongoDB", "Express", "React", "Node.js"],
+            u: G + "Hospital-Management-System",
+          },
+          att: {
+            t: "Employee Attrition Prediction",
+            c: ["AI / ML"],
+            k: "AI / ML",
+            y: "June 2026",
+            d: "Shows who tends to leave a company, scores one person’s risk and explains the reasons.",
+            s: [
+              ["att1", "Who leaves"],
+              ["att2", "Risk dial"],
+              ["att3", "How reliable it is"],
+              ["att_m", "On a phone"],
+            ],
+            w: [
+              "Explored 1,470 records from the IBM HR Analytics dataset",
+              "Compared Logistic Regression, Random Forest and Gradient Boosting",
+              "Judged the model on leavers found, because 84% of staff stay",
+              "Shows the reasons behind each estimate",
+            ],
+            n: "0.81",
+            r: "ROC-AUC on unseen employees. In the data, 31% of people who work overtime left, against 10% of the rest.",
+            g: ["Scikit-learn", "Pandas", "Plotly", "Streamlit"],
+            u: G + "EmployeeAttritionPrediction_SparshJain",
+          },
+          house: {
+            t: "House Price Prediction",
+            c: ["AI / ML"],
+            k: "AI / ML",
+            y: "June 2026",
+            d: "Estimates a house price from its size, rooms and features, with a realistic range.",
+            s: [
+              ["house1", "House builder"],
+              ["house2", "Accuracy check"],
+              ["house_m", "On a phone"],
+            ],
+            w: [
+              "Draws the house as you design it",
+              "Trained on 545 house sales",
+              "Compared models with cross-validation. The simplest one won",
+              "Gives a price range, not just one number",
+              "The same model runs live on this page",
+            ],
+            n: "66%",
+            r: "of the variation in price explained on unseen houses, with an average error of about 20%.",
+            g: ["Scikit-learn", "Pandas", "Plotly", "Streamlit"],
+            u: G + "HousePricePrediction_SparshJain",
+          },
+          pro: {
+            t: "SolarIQ Pro",
+            c: ["AI / ML", "Computer vision"],
+            k: "Computer vision",
+            y: "December 2026",
+            bv: 1,
+            d: "Click a roof in a satellite image. AI outlines it, plans the panels and builds a 25-year financial case.",
+            s: [
+              ["pro2", "From roof to panel layout"],
+              ["pro1", "Choosing a roof"],
+              ["pro3", "25-year cash flow"],
+            ],
+            w: [
+              "Outlines one roof from a single click with MobileSAM",
+              "Works out payback, return and CO₂ avoided over 25 years",
+              "Creates a downloadable PDF report",
+            ],
+            n: "Within 3%",
+            r: "of the true roof area on test roofs with known sizes.",
+            g: ["MobileSAM", "PyTorch", "OpenCV", "PVGIS"],
+            u: "https://github.com/Sparsh0227/Solar-IQ_Pro",
+            l: "https://solar-iqpro.streamlit.app/",
+          },
+        };
+        $("grid").innerHTML = Object.entries(P)
+          .map(
+            ([i, p]) =>
+              `<button type="button" class="card${p.w2 ? " w2" : ""}" data-open="${i}" data-c="${p.c.join("|")}"><div class="im"><img src="${im(p.s[0][0])}" alt="" loading="lazy" width="1680" height="1050">${p.b ? `<em class="${p.bv ? "v" : ""}">${p.b}</em>` : ""}</div><div class="tx"><div class="m"><span>${p.k}</span><span>${p.y}</span></div><h3>${p.t}</h3><p>${p.d}</p><div class="tags">${p.g.map((x) => `<span>${x}</span>`).join("")}</div><span class="open">Open project</span></div></button>`,
+          )
+          .join("");
+        $("fil").innerHTML = ["All", "AI / ML", "Computer vision", "Web"]
+          .map(
+            (x, i) =>
+              `<button type="button" aria-pressed="${!i}">${x}</button>`,
+          )
+          .join("");
+        $("fil").onclick = (e) => {
+          const b = e.target.closest("button");
+          if (!b) return;
+          press($("fil"), b);
+          const f = b.textContent;
+          $("grid")
+            .querySelectorAll(".card")
+            .forEach(
+              (c) =>
+                (c.hidden = f !== "All" && !c.dataset.c.split("|").includes(f)),
+            );
+        };
+        document.querySelectorAll(".shots").forEach((b) => {
+          const k = b.dataset.p,
+            s = P[k].s.filter((x) => !x[0].endsWith("_m"));
+          b.style.gridTemplateColumns =
+            innerWidth > 860 ? `repeat(${s.length},minmax(0,1fr))` : "";
+          b.innerHTML = s
+            .map(
+              (x) =>
+                `<button type="button" data-open="${k}" data-s="${P[k].s.indexOf(x)}"><img src="${im(x[0])}" alt="" loading="lazy" width="1680" height="1050"><span>${x[1]}</span></button>`,
+            )
+            .join("");
+        });
+        let cp = "sales",
+          cs = 0;
+        const view = () => {
+          const s = P[cp].s,
+            x = s[cs];
+          $("di").src = im(x[0]);
+          $("di").alt = P[cp].t + ": " + x[1];
+          $("dv").className = "view" + (x[0].endsWith("_m") ? " ph" : "");
+          $("dc").textContent = x[1];
+          $("th")
+            .querySelectorAll("button")
+            .forEach((b, i) => b.setAttribute("aria-pressed", i === cs));
+        };
+        const step = (n) => {
+          cs = (cs + n + P[cp].s.length) % P[cp].s.length;
+          view();
+        };
+        const open = (k, s) => {
+          cp = k;
+          cs = s;
+          const p = P[k];
+          $("dt").textContent = p.t;
+          $("th").innerHTML = p.s
+            .map(
+              (x, i) =>
+                `<button type="button" data-i="${i}" aria-label="${x[1]}"><img src="${im(x[0])}" alt="" width="1680" height="1050"></button>`,
+            )
+            .join("");
+          $("db").innerHTML =
+            `<div><p class="d">${p.d}</p><ul>${p.w.map((x) => `<li>${x}</li>`).join("")}</ul></div><div><p class="n">${p.n}</p><p>${p.r}</p><div class="tags" style="margin:18px 0">${p.g.map((x) => `<span>${x}</span>`).join("")}</div><div class="row">${p.l ? `<a class="btn on" href="${p.l}" target="_blank" rel="noopener">Open live app</a>` : ""}<a class="btn" href="${p.u}" target="_blank" rel="noopener">View code</a></div></div>`;
+          view();
+          $("dlg").showModal();
+          $("dlg").scrollTop = 0;
+        };
+        document.addEventListener("click", (e) => {
+          const b = e.target.closest("[data-open]");
+          if (b) open(b.dataset.open, +(b.dataset.s || 0));
+        });
+        $("th").onclick = (e) => {
+          const b = e.target.closest("button");
+          if (b) {
+            cs = +b.dataset.i;
+            view();
+          }
+        };
+        $("dp").onclick = () => step(-1);
+        $("dq").onclick = () => step(1);
+        $("dx").onclick = () => $("dlg").close();
+        $("dlg").addEventListener("click", (e) => {
+          if (e.target === $("dlg")) $("dlg").close();
+        });
+        $("dlg").addEventListener("keydown", (e) => {
+          if (e.key === "ArrowRight") step(1);
+          if (e.key === "ArrowLeft") step(-1);
+        });
+
+        /* sales charts, drawn from the project's own data */
+        const usd = (v) =>
+            v >= 1e6
+              ? "$" + (v / 1e6).toFixed(2) + "M"
+              : v >= 1e3
+                ? "$" + (v / 1e3).toFixed(1) + "K"
+                : "$" + v,
+          MO = [
+            "Jan",
+            "Feb",
+            "Mar",
+            "Apr",
+            "May",
+            "Jun",
+            "Jul",
+            "Aug",
+            "Sep",
+            "Oct",
+            "Nov",
+            "Dec",
+          ],
+          mon = (i) => MO[i % 12] + " " + (2015 + Math.floor(i / 12));
+        const ch = $("chart"),
+          tip = $("tip");
+        let tab = 0,
+          seg = "Furniture",
+          both = false,
+          pts = [],
+          idle = "";
+        const axis = (W, H, max, fmt, L = 46) =>
+          [0, 0.25, 0.5, 0.75, 1]
+            .map((k) => {
+              const y = H - 28 - (H - 46) * k;
+              return `<path d="M${L} ${y}H${W}" stroke="#9fc4ff" stroke-opacity="${k ? 0.12 : 0.4}"/><text x="${L - 8}" y="${y + 4}" text-anchor="end">${fmt(max * k)}</text>`;
+            })
+            .join("");
+        const draw = () => {
+          const W = ch.clientWidth,
+            H = 330,
+            L = 46;
+          if (!W) return;
+          ch.setAttribute("viewBox", `0 0 ${W} ${H}`);
+          let h = "";
+          pts = [];
+          if (tab === 0) {
+            const s = D.seg[seg],
+              v = s.h.concat(s.f),
+              n = v.length,
+              max = Math.ceil(Math.max(...v) / 1e4) * 1e4,
+              x = (i) => L + 6 + ((W - L - 16) * i) / (n - 1),
+              y = (q) => H - 28 - ((H - 46) * q) / max;
+            h = axis(W, H, max, (q) => "$" + q / 1e3 + "K");
+            h +=
+              `<rect x="${x(47)}" y="14" width="${W - x(47)}" height="${H - 42}" fill="#9a88ff" fill-opacity=".14"/>` +
+              [0, 12, 24, 36]
+                .map(
+                  (i) =>
+                    `<text x="${x(i)}" y="${H - 6}">${2015 + i / 12}</text>`,
+                )
+                .join("") +
+              `<text x="${W}" y="${H - 6}" text-anchor="end">2019</text>`;
+            h +=
+              `<path d="M${s.h.map((q, i) => x(i) + " " + y(q)).join("L")}" fill="none" stroke="#45e0ff" stroke-width="2.2" stroke-linejoin="round"/><path d="M${v
+                .slice(47)
+                .map((q, i) => x(47 + i) + " " + y(q))
+                .join(
+                  "L",
+                )}" fill="none" stroke="#c3b8ff" stroke-width="2.6" stroke-dasharray="2 6" stroke-linecap="round"/>` +
+              s.f
+                .map(
+                  (q, i) =>
+                    `<circle cx="${x(48 + i)}" cy="${y(q)}" r="5" fill="#c3b8ff"/>`,
+                )
+                .join("");
+            v.forEach((q, i) =>
+              pts.push([
+                x(i),
+                y(q),
+                `${mon(i)}: ${usd(q)}${i > 47 ? " forecast" : ""}`,
+              ]),
+            );
+            idle = `${seg}, monthly sales. Shaded area is the forecast.`;
+          }
+          if (tab === 1) {
+            const m = [
+                ["Holt-Winters", 12000],
+                ["XGBoost", 13994],
+                ["SARIMA", 14705],
+                ["Repeat last year", 14942],
+              ],
+              bh = 62;
+            h = m
+              .map(([n, v], i) => {
+                const y = 22 + i * bh + i * 12,
+                  w = ((W - 86) * v) / 14942;
+                pts.push([
+                  w,
+                  y + 34,
+                  `${n}: average error ${"$" + v.toLocaleString("en-US")} a month`,
+                ]);
+                return `<text x="0" y="${y + 8}" style="fill:#eaf3ff;font-size:16px;font-weight:600">${n}</text><rect x="0" y="${y + 18}" width="${w}" height="26" rx="6" fill="${i ? "#4a5f8f" : "#45e0ff"}"/><text x="${w + 10}" y="${y + 37}" style="fill:#eaf3ff;font-size:16px;font-weight:600">$${v.toLocaleString("en-US")}</text>`;
+              })
+              .join("");
+            idle = "Average monthly error over 12 tests. Shorter is better.";
+          }
+          if (tab === 2) {
+            const v = D.wk,
+              max = 4e4,
+              n = v.length,
+              x = (i) => L + 6 + ((W - L - 16) * i) / (n - 1),
+              y = (q) => H - 28 - ((H - 46) * q) / max,
+              f = both
+                ? D.an["Z-Score"].filter((i) =>
+                    D.an["Isolation Forest"].includes(i),
+                  )
+                : [
+                    ...new Set([
+                      ...D.an["Z-Score"],
+                      ...D.an["Isolation Forest"],
+                    ]),
+                  ];
+            h =
+              axis(W, H, max, (q) => "$" + q / 1e3 + "K") +
+              [0, 52, 104, 156]
+                .map(
+                  (i, j) => `<text x="${x(i)}" y="${H - 6}">${2015 + j}</text>`,
+                )
+                .join("") +
+              `<path d="M${v.map((q, i) => x(i) + " " + y(q)).join("L")}" fill="none" stroke="#5f86c9" stroke-width="1.5" stroke-linejoin="round"/>` +
+              f
+                .map(
+                  (i) =>
+                    `<circle cx="${x(i)}" cy="${y(v[i])}" r="6.500" fill="#ff7a90" stroke="#080d1b" stroke-width="2"/>`,
+                )
+                .join("");
+            v.forEach((q, i) => {
+              const d = new Date(2015, 0, 4 + i * 7);
+              pts.push([
+                x(i),
+                y(q),
+                `Week to ${d.getDate()} ${MO[d.getMonth()]} ${d.getFullYear()}: ${usd(q)}${f.includes(i) ? ", unusual" : ""}`,
+              ]);
+            });
+            idle = `${f.length} unusual weeks out of ${n}, marked in pink`;
+          }
+          if (tab === 3) {
+            const co = ["#45e0ff", "#ffb35c", "#9a88ff", "#ff7a90"],
+              x = (q) => L + 14 + ((W - L - 30) * q) / 34e4,
+              y = (q) => H - 28 - ((H - 50) * (q + 10)) / 210;
+            h =
+              [0, 50, 100, 150, 200]
+                .map(
+                  (k) =>
+                    `<path d="M${L} ${y(k)}H${W}" stroke="#9fc4ff" stroke-opacity="${k ? 0.12 : 0.4}"/><text x="${L - 8}" y="${y(k) + 4}" text-anchor="end">${k}%</text>`,
+                )
+                .join("") +
+              [1e5, 2e5, 3e5]
+                .map(
+                  (k) =>
+                    `<text x="${x(k)}" y="${H - 6}" text-anchor="middle">$${k / 1e3}K</text>`,
+                )
+                .join("");
+            D.cl.forEach(([n, s, g, c]) => {
+              h += `<circle cx="${x(s)}" cy="${y(g)}" r="8" fill="${co[c]}" stroke="#080d1b" stroke-width="2"/>`;
+              pts.push([
+                x(s),
+                y(g),
+                `${n}, group ${"ABCD"[c]}: ${usd(s)} sales, ${g}% average yearly growth`,
+              ]);
+            });
+            h += `<text x="${x(46420) + 14}" y="${y(193) + 5}">Supplies</text><text x="${x(146248) + 14}" y="${y(85) + 5}">Copiers</text><text x="${x(327782)}" y="${y(12) - 16}" text-anchor="middle">Phones</text>`;
+            idle =
+              "Sales (across) against yearly growth (up). Colours are the four groups.";
+          }
+          ch.innerHTML = h + '<g id="mk"></g>';
+          ch.setAttribute("aria-label", idle);
+          tip.textContent = idle;
+        };
+        ch.addEventListener("pointermove", (e) => {
+          const b = ch.getBoundingClientRect(),
+            X = e.clientX - b.left,
+            Y = e.clientY - b.top;
+          let k = null,
+            m = 1e9;
+          for (const p of pts) {
+            const d =
+              tab === 3
+                ? Math.hypot(p[0] - X, p[1] - Y)
+                : tab === 1
+                  ? Math.abs(p[1] - Y)
+                  : Math.abs(p[0] - X);
+            if (d < m) {
+              m = d;
+              k = p;
+            }
+          }
+          if (!k) return;
+          tip.textContent = k[2];
+          $("mk").innerHTML =
+            tab === 1
+              ? ""
+              : `<circle cx="${k[0]}" cy="${k[1]}" r="${tab === 3 ? 13 : 7}" fill="none" stroke="#fff" stroke-width="2"/>`;
+        });
+        ch.addEventListener("pointerleave", () => {
+          tip.textContent = idle;
+          const g = $("mk");
+          if (g) g.innerHTML = "";
+        });
+        const T = [
+          [
+            "Forecast",
+            () =>
+              `<h3>Three months ahead</h3><p>Choose a category or region. The model learned from 48 months of sales and predicts the next three.</p><div class="pills s" id="segs" style="margin-top:18px">${Object.keys(
+                D.seg,
+              )
+                .map(
+                  (s) =>
+                    `<button type="button" aria-pressed="${s === seg}">${s}</button>`,
+                )
+                .join(
+                  "",
+                )}</div><p class="big">${D.seg[seg].e}%</p><p>typical error for ${seg}. Single segments are harder to predict than the total.</p>`,
+          ],
+          [
+            "Model comparison",
+            () =>
+              '<h3>Which method to trust</h3><p>Every method forecast the same three unseen months, 12 times over. The classic Holt-Winters method beat the more complex models on four years of monthly data.</p><p class="big">22.3%</p><p>average error for Holt-Winters</p>',
+          ],
+          [
+            "Unusual weeks",
+            () =>
+              `<h3>Weeks worth a second look</h3><p>Isolation Forest and z-scores each scan 209 weeks for sales far from normal.</p><div class="pills s" id="bo" style="margin-top:18px"><button type="button" aria-pressed="${!both}">Either method</button><button type="button" aria-pressed="${both}">Both agree</button></div>`,
+          ],
+          [
+            "Product groups",
+            () =>
+              "<h3>Products that behave alike</h3><p>K-Means sorts 17 product types by sales, growth, stability and order size. Phones and chairs sell the most, while supplies are growing fastest from a small base.</p>",
+          ],
+        ];
+        const go = (i) => {
+          tab = i;
+          press($("stabs"), $("stabs").children[i]);
+          $("stxt").innerHTML = T[i][1]();
+          draw();
+        };
+        $("stabs").innerHTML = T.map(
+          (t) => `<button type="button">${t[0]}</button>`,
+        ).join("");
+        $("stabs").onclick = (e) => {
+          const b = e.target.closest("button");
+          if (b) go([...$("stabs").children].indexOf(b));
+        };
+        $("stxt").onclick = (e) => {
+          const b = e.target.closest("button");
+          if (!b) return;
+          const segm = b.parentElement.id === "segs";
+          if (segm) seg = b.textContent;
+          else both = b.textContent === "Both agree";
+          go(tab);
+          [...$("stxt").querySelectorAll("button")]
+            .find((x) => x.textContent === b.textContent)
+            ?.focus({ preventScroll: true });
+        };
+        go(0);
+        const ro = new ResizeObserver(draw);
+        ro.observe(ch);
+
+        /* HemoTrace */
+        const X = [
+          [
+            "EfficientNetB0",
+            50.6,
+            "Transfer learning on raw images. The best result, now in the app.",
+            "raw",
+          ],
+          [
+            "MobileNetV2",
+            49.5,
+            "A smaller network, only slightly behind.",
+            "raw",
+          ],
+          [
+            "MobileNetV2, grayscale",
+            48.9,
+            "The same network without colour.",
+            "gray",
+          ],
+          [
+            "Fine-tuned",
+            47,
+            "EfficientNetB0 with some layers retrained. It scored lower.",
+            "raw",
+          ],
+          [
+            "CLAHE",
+            45.5,
+            "Local contrast boosted before training. It scored lower.",
+            "clahe",
+          ],
+          [
+            "Gabor filter",
+            34,
+            "Ridge filtering before training. The weakest result.",
+            "gabor",
+          ],
+        ];
+        let hx = 0,
+          ht = 0;
+        const sizes = (c) => {
+          const d = Math.min(devicePixelRatio || 1, 2),
+            w = c.clientWidth,
+            h = c.clientHeight;
+          if ((c.width !== w * d) | 0) {
+            c.width = w * d;
+            c.height = h * d;
+          }
+          const g = c.getContext("2d");
+          g.setTransform(d, 0, 0, d, 0, 0);
+          g.clearRect(0, 0, w, h);
+          return [g, w, h];
+        };
+        const hemo = () => {
+          let [g, w, h] = sizes($("fp"));
+          const m = X[hx][3],
+            cx = w / 2,
+            cy = h / 2,
+            scan = ((ht * 0.35) % 1.25) * h;
+          g.lineCap = "round";
+          for (let i = 1; i < 24; i++) {
+            const r = i * 6.6;
+            g.beginPath();
+            let pen = 0;
+            for (let j = 0; j <= 120; j++) {
+              const a = (j / 120) * 6.2832,
+                wo =
+                  Math.sin(a * 2 + i * 0.1) * 0.08 +
+                  Math.sin(a * 3 - i * 0.14) * 0.05,
+                px = cx + Math.cos(a) * r * 0.8 * (1 + wo),
+                py = cy + Math.sin(a) * r * 1.02 * (1 + wo),
+                o =
+                  ((px - cx) / (h * 0.36)) ** 2 +
+                    ((py - cy) / (h * 0.47)) ** 2 >
+                  1,
+                gap = (j + i * 37) % 97 < 3;
+              if (o || gap) {
+                pen = 0;
+                continue;
+              }
+              if (m === "gabor") px += Math.sin(py * 0.5) * 2.2;
+              pen ? g.lineTo(px, py) : g.moveTo(px, py);
+              pen = 1;
+            }
+            g.strokeStyle =
+              m === "gray"
+                ? "#b9c0cc"
+                : m === "clahe"
+                  ? "#fff"
+                  : m === "gabor"
+                    ? "#ffb35c"
+                    : "#8fdcf2";
+            g.globalAlpha = m === "clahe" ? 1 : 0.75;
+            g.lineWidth = m === "clahe" ? 3.6 : 2.4;
+            g.stroke();
+          }
+          g.globalAlpha = 1;
+          if (!calm) {
+            const q = g.createLinearGradient(0, scan - 46, 0, scan);
+            q.addColorStop(0, "#45e0ff00");
+            q.addColorStop(1, "#45e0ff55");
+            g.fillStyle = q;
+            g.fillRect(cx - h * 0.4, scan - 46, h * 0.8, 46);
+            g.fillStyle = "#45e0ff";
+            g.fillRect(cx - h * 0.4, scan, h * 0.8, 1.6);
+          }
+          [g, w, h] = sizes($("cnn"));
+          const L = [5, 7, 7, 8],
+            p = L.map((n, l) =>
+              Array.from({ length: n }, (_, i) => [
+                24 + ((w - 48) * l) / 3,
+                h / 2 + (i - (n - 1) / 2) * Math.min(34, (h - 16) / 8),
+              ]),
+            ),
+            act = X[hx][1] / 50.6;
+          for (let l = 0; l < 3; l++)
+            p[l].forEach((a, i) =>
+              p[l + 1].forEach((b, j) => {
+                const s =
+                    Math.sin(i * 12.9 + j * 78.2 + l * 37 + hx * 5) * 0.5 + 0.5,
+                  on = s > 0.93 - act * 0.28;
+                g.strokeStyle = on ? "#45e0ff" : "#7fa6e6";
+                g.globalAlpha = on ? 0.5 : 0.13;
+                g.lineWidth = on ? 1.4 : 0.8;
+                g.beginPath();
+                g.moveTo(...a);
+                g.lineTo(...b);
+                g.stroke();
+                if (on && !calm) {
+                  const t = (ht * 0.7 + s * 9) % 1;
+                  g.globalAlpha = 1;
+                  g.fillStyle = "#fff";
+                  g.beginPath();
+                  g.arc(
+                    a[0] + (b[0] - a[0]) * t,
+                    a[1] + (b[1] - a[1]) * t,
+                    2,
+                    0,
+                    7,
+                  );
+                  g.fill();
+                }
+              }),
+            );
+          g.globalAlpha = 1;
+          p.forEach((c, l) =>
+            c.forEach((q) => {
+              g.fillStyle = l === 3 ? "#9a88ff" : "#45e0ff";
+              g.beginPath();
+              g.arc(...q, 6, 0, 7);
+              g.fill();
+            }),
+          );
+        };
+        $("hx").innerHTML = X.map(
+          (x) => `<button type="button">${x[0]}</button>`,
+        ).join("");
+        const ho = (i) => {
+          hx = i;
+          press($("hx"), $("hx").children[i]);
+          $("hn").textContent = X[i][0];
+          $("hd").textContent = X[i][2];
+          $("hb").innerHTML = [...X, ["Random guessing", 12.5]]
+            .map(
+              (x, j) =>
+                `<div class="${j === i ? "on" : ""}"><span>${x[0]}</span><b>${x[1].toFixed(1)}%</b><i style="--w:${x[1]}%"></i></div>`,
+            )
+            .join("");
+          hemo();
+        };
+        $("hx").onclick = (e) => {
+          const b = e.target.closest("button");
+          if (b) ho([...$("hx").children].indexOf(b));
+        };
+        ho(0);
+        const rh = new ResizeObserver(hemo);
+        rh.observe($("fp"));
+        let hv = 0;
+        const hio = new IntersectionObserver((e) => {
+          hv = e[0].isIntersecting;
+        });
+        hio.observe($("fp"));
+
+        /* house price: the trained model's own coefficients */
+        const N = ["area", "bedrooms", "bathrooms", "stories", "parking"],
+          B = [
+            ["mainroad", "Main road", 1],
+            ["guestroom", "Guest room"],
+            ["basement", "Basement"],
+            ["hotwaterheating", "Hot water heating"],
+            ["airconditioning", "Air conditioning", 1],
+            ["prefarea", "Preferred area"],
+          ],
+          F = [
+            ["unfurnished", "Unfurnished"],
+            ["semi-furnished", "Semi-furnished", 1],
+            ["furnished", "Furnished"],
+          ];
+        $("tog").innerHTML =
+          B.map(
+            (b) =>
+              `<button type="button" data-b="${b[0]}" aria-pressed="${!!b[2]}">${b[1]}</button>`,
+          ).join("") +
+          F.map(
+            (b) =>
+              `<button type="button" data-f="${b[0]}" aria-pressed="${!!b[2]}">${b[1]}</button>`,
+          ).join("");
+        const lk = (v) =>
+          v >= 1e7
+            ? "₹" + (v / 1e7).toFixed(2) + " crore"
+            : "₹" + (v / 1e5).toFixed(1) + " lakh";
+        const est = () => {
+          const c = D.house.c;
+          let z = D.house.b;
+          N.forEach((n) => {
+            const v = +$(n).value;
+            z += c[n] * v;
+            $("o-" + n).textContent =
+              n === "area" ? v.toLocaleString("en-IN") + " sq ft" : v;
+          });
+          $("tog")
+            .querySelectorAll("[aria-pressed=true]")
+            .forEach(
+              (b) =>
+                (z += b.dataset.b
+                  ? c[b.dataset.b + "_yes"]
+                  : c["furnishingstatus_" + b.dataset.f]),
+            );
+          const p = Math.expm1(z);
+          $("price").textContent = lk(p);
+          $("range").textContent =
+            `About 8 in 10 similar houses sold for ${lk(p * D.house.lo)} to ${lk(p * D.house.hi)}`;
+        };
+        $("try").addEventListener("input", est);
+        $("tog").onclick = (e) => {
+          const b = e.target.closest("button");
+          if (!b) return;
+          if (b.dataset.f)
+            $("tog")
+              .querySelectorAll("[data-f]")
+              .forEach((x) => x.setAttribute("aria-pressed", x === b));
+          else
+            b.setAttribute(
+              "aria-pressed",
+              b.getAttribute("aria-pressed") !== "true",
+            );
+          est();
+        };
+        est();
+
+        $("tl").innerHTML = [
+          [
+            "September 2026",
+            "AWS Certified Cloud Practitioner",
+            "Amazon Web Services. Cloud computing and AWS services.",
+            1,
+          ],
+          [
+            "June to July 2026",
+            "AI and Data Science Intern, XYlofy AI",
+            "Remote. Built the end-to-end Sales Forecasting and Demand Intelligence System.",
+            1,
+          ],
+          [
+            "June to July 2026",
+            "HemoTrace, Employee Attrition and House Prices",
+            "Three machine learning projects, from data to app. HemoTrace went live on Streamlit.",
+          ],
+          [
+            "July 2026",
+            "Solar-IQ",
+            "Rooftop solar analysis with computer vision and PVGIS data.",
+          ],
+          [
+            "July 2025",
+            "Oracle Java certification and MERN Stack",
+            "Oracle Certified Foundations Associate (1Z0-811) and the Ethnus MERN certificate, with a full hospital management system built in MERN.",
+          ],
+          [
+            "May to June 2025",
+            "14 days of web development practice",
+            "HTML, CSS and JavaScript exercises, each published to GitHub.",
+          ],
+          [
+            "May 2025",
+            "Top 2% nationwide in Machine Learning",
+            "NPTEL, Introduction to Machine Learning.",
+            1,
+          ],
+          [
+            "October 2024",
+            "Computer networking",
+            "The Bits and Bytes of Computer Networking, by Google.",
+          ],
+          [
+            "September 2023 to May 2027",
+            "B.Tech in Computer Science and Engineering",
+            "VIT Bhopal University. CGPA 9.13 out of 10.",
+            1,
+          ],
+          ["August 2023", "MATLAB Onramp", "MathWorks. The first certificate."],
+          [
+            "2020 to 2023",
+            "St. Joseph’s Convent Sr. Sec. School, Sagar",
+            "CBSE. Class X: 96.83% (2021). Class XII: 87.8% (2023).",
+          ],
+        ]
+          .map(
+            (x) =>
+              `<li class="${x[3] ? "hi" : ""}"><span>${x[0]}</span><div><h3>${x[1]}</h3><p>${x[2]}</p></div></li>`,
+          )
+          .join("");
+        $("cert").innerHTML = [
+          [
+            "AWS Certified Cloud Practitioner",
+            "Amazon Web Services",
+            "September 2026, valid to 2029",
+            1,
+          ],
+          [
+            "Introduction to Machine Learning, top 2% nationwide",
+            "NPTEL",
+            "May 2025",
+            1,
+          ],
+          ["Java Foundations Associate, 1Z0-811", "Oracle", "July 2025", 1],
+          ["MERN Stack", "Ethnus", "July 2025"],
+          [
+            "AWS Academy Graduate, Cloud Foundations",
+            "Amazon Web Services",
+            "February 2026",
+          ],
+          ["Marketing Analytics", "NPTEL", "May 2026"],
+          [
+            "The Bits and Bytes of Computer Networking",
+            "Google",
+            "October 2024",
+          ],
+          ["MATLAB Onramp", "MathWorks", "August 2023"],
+        ]
+          .map(
+            (c) =>
+              `<li class="${c[3] ? "hi" : ""}"><h3>${c[0]}</h3><p><b>${c[1]}</b><br>${c[2]}</p></li>`,
+          )
+          .join("");
+
+        /* toolkit network */
+        const S = [
+            ["Python", [0, 1, 2, 4, 5]],
+            ["Scikit-learn", [0, 4, 5]],
+            ["XGBoost", [0]],
+            ["TensorFlow and Keras", [1]],
+            ["OpenCV", [2]],
+            ["Pandas and NumPy", [0, 2, 4, 5]],
+            ["Streamlit", [0, 1, 2, 4, 5]],
+            ["Plotly, Matplotlib, Seaborn", [0, 1, 2, 4, 5]],
+            ["React and Redux", [3]],
+            ["Node.js and Express", [3]],
+            ["MongoDB", [3]],
+            ["Tailwind CSS", [3]],
+          ],
+          R = [
+            "Sales Forecasting",
+            "HemoTrace",
+            "Solar-IQ",
+            "Hospital System",
+            "Employee Attrition",
+            "House Prices",
+          ];
+        const nn = $("nn"),
+          nl = nn.querySelector(".l"),
+          nr = nn.querySelector(".r"),
+          ns = nn.querySelector("svg");
+        nl.innerHTML = S.map(
+          (s, i) =>
+            `<button type="button" data-l="${i}">${s[0]}<i></i></button>`,
+        ).join("");
+        nr.innerHTML = R.map(
+          (s, i) => `<button type="button" data-r="${i}"><i></i>${s}</button>`,
+        ).join("");
+        const wire = () => {
+          const b = nn.getBoundingClientRect(),
+            q = (e) => {
+              const r = e.querySelector("i").getBoundingClientRect();
+              return [r.left - b.left + 6.5, r.top - b.top + 6.5];
+            };
+          ns.innerHTML = S.flatMap((s, i) =>
+            s[1].map((j) => {
+              const a = q(nl.children[i]),
+                c = q(nr.children[j]),
+                m = (a[0] + c[0]) / 2;
+              return `<path data-a="${i}" data-c="${j}" d="M${a}C${m} ${a[1]} ${m} ${c[1]} ${c}"/>`;
+            }),
+          ).join("");
+        };
+        const light = (b) => {
+          nn.classList.toggle("act", !!b);
+          nn.querySelectorAll(".on").forEach((x) => x.classList.remove("on"));
+          if (!b) return;
+          b.classList.add("on");
+          ns.querySelectorAll(
+            b.dataset.l
+              ? `[data-a="${b.dataset.l}"]`
+              : `[data-c="${b.dataset.r}"]`,
+          ).forEach((p) => {
+            p.classList.add("on");
+            nl.children[p.dataset.a].classList.add("on");
+            nr.children[p.dataset.c].classList.add("on");
+          });
+        };
+        nn.addEventListener("pointerover", (e) => {
+          const b = e.target.closest("button");
+          if (b) light(b);
+        });
+        nn.addEventListener("focusin", (e) =>
+          light(e.target.closest("button")),
+        );
+        nn.addEventListener("click", (e) => {
+          const b = e.target.closest("button");
+          if (b) light(b);
+        });
+        nn.addEventListener("pointerleave", (e) => {
+          if (e.pointerType === "mouse") light();
+        });
+        const rw = new ResizeObserver(wire);
+        rw.observe(nn);
+        document.fonts?.ready.then(() => {
+          wire();
+          draw();
+        });
+
+        $("copy").onclick = async () => {
+          let t = "Copied";
+          try {
+            await navigator.clipboard.writeText("jainsparsh235@gmail.com");
+          } catch {
+            t = "Select and copy it above";
+          }
+          $("copy").textContent = t;
+          setTimeout(() => ($("copy").textContent = "Copy email"), 2200);
+        };
+        const nav = [...document.querySelectorAll(".top a:not(.me)")],
+          sio = new IntersectionObserver(
+            (es) =>
+              es.forEach((e) => {
+                if (e.isIntersecting)
+                  nav.forEach((a) =>
+                    a.classList.toggle("cur", a.hash === "#" + e.target.id),
+                  );
+              }),
+            { rootMargin: "-45% 0px -50% 0px" },
+          );
+        nav.forEach((a) => sio.observe($(a.hash.slice(1))));
+
+        /* background network: signals run along the links, the pointer joins in, a click sends a burst */
+        const nc = $("net"),
+          n = nc.getContext("2d");
+        let W,
+          H,
+          V = [],
+          sig = [],
+          mx = -999,
+          my = -999,
+          last = 0;
+        const seed = () => {
+          const d = Math.min(devicePixelRatio || 1, 1.5);
+          W = innerWidth;
+          H = innerHeight;
+          nc.width = W * d;
+          nc.height = H * d;
+          n.setTransform(d, 0, 0, d, 0, 0);
+          const k = W < 700 ? 26 : Math.min(74, ((W * H) / 17000) | 0);
+          V = Array.from({ length: k }, () => ({
+            x: Math.random() * W,
+            y: Math.random() * H,
+            u: (Math.random() - 0.5) * 0.22,
+            v: (Math.random() - 0.5) * 0.22,
+            r: 1.4 + Math.random() * 2.2,
+            e: 0,
+          }));
+          sig = [];
+          net();
+        };
+        const R0 = 150,
+          net = () => {
+            n.clearRect(0, 0, W, H);
+            for (let i = 0; i < V.length; i++) {
+              const a = V[i];
+              for (let j = i + 1; j < V.length; j++) {
+                const b = V[j],
+                  d = Math.hypot(a.x - b.x, a.y - b.y);
+                if (d < R0) {
+                  n.strokeStyle = `rgba(110,170,255,${(1 - d / R0) * 0.26 + (a.e + b.e) * 0.2})`;
+                  n.lineWidth = 1;
+                  n.beginPath();
+                  n.moveTo(a.x, a.y);
+                  n.lineTo(b.x, b.y);
+                  n.stroke();
+                  if (sig.length < 16 && Math.random() < 0.0007)
+                    sig.push([a, b, 0]);
+                }
+              }
+              const m = Math.hypot(a.x - mx, a.y - my);
+              if (m < 190) {
+                n.strokeStyle = `rgba(69,224,255,${(1 - m / 190) * 0.6})`;
+                n.beginPath();
+                n.moveTo(a.x, a.y);
+                n.lineTo(mx, my);
+                n.stroke();
+              }
+              n.fillStyle = a.e > 0.05 ? "#fff" : "#5fb9ea";
+              n.globalAlpha = 0.55 + a.e * 0.45;
+              n.beginPath();
+              n.arc(a.x, a.y, a.r + a.e * 4, 0, 7);
+              n.fill();
+              n.globalAlpha = 1;
+            }
+            sig = sig.filter((s) => {
+              s[2] += 0.035;
+              const t = Math.min(1, s[2]);
+              n.fillStyle = "#d8f8ff";
+              n.beginPath();
+              n.arc(
+                s[0].x + (s[1].x - s[0].x) * t,
+                s[0].y + (s[1].y - s[0].y) * t,
+                2.4,
+                0,
+                7,
+              );
+              n.fill();
+              if (t === 1) s[1].e = 1;
+              return t < 1;
+            });
+          };
+        const tick = (t) => {
+          requestAnimationFrame(tick);
+          if (document.hidden || t - last < 32) return;
+          const dt = Math.min(0.1, (t - last) / 1e3);
+          last = t;
+          V.forEach((a) => {
+            a.x = (a.x + a.u + W) % W;
+            a.y = (a.y + a.v + H) % H;
+            a.e *= 0.94;
+          });
+          net();
+          if (hv) {
+            ht += dt;
+            hemo();
+          }
+        };
+        seed();
+        let rz;
+        addEventListener("resize", () => {
+          clearTimeout(rz);
+          rz = setTimeout(() => {
+            if (innerWidth !== W || Math.abs(innerHeight - H) > 120) seed();
+          }, 150);
+        });
+        if (!calm) {
+          requestAnimationFrame(tick);
+          addEventListener(
+            "pointermove",
+            (e) => {
+              if (e.pointerType === "mouse") {
+                mx = e.clientX;
+                my = e.clientY;
+              }
+            },
+            { passive: true },
+          );
+          document.documentElement.addEventListener("pointerleave", () => {
+            mx = my = -999;
+          });
+          addEventListener(
+            "pointerdown",
+            (e) => {
+              const o = { x: e.clientX, y: e.clientY };
+              V.map((a) => [Math.hypot(a.x - o.x, a.y - o.y), a])
+                .sort((a, b) => a[0] - b[0])
+                .slice(0, 9)
+                .forEach((a) => sig.push([o, a[1], 0]));
+            },
+            { passive: true },
+          );
+        }
+      }
+    </script>
+  </body>
+</html>
